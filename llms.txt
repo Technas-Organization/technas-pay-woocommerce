@@ -1,0 +1,19 @@
+# Technas Pay pour WooCommerce
+
+> Extension WordPress/WooCommerce qui encaisse le mobile money (Orange Money, MTN MoMo, Moov Money, Wave, Mixx…) et la carte bancaire sur une boutique, sans développeur. Le marchand installe un zip, colle sa clé Technas Pay et envoie son adresse d'avis à Technas. WordPress 6.3+, WooCommerce 8.0+, PHP 8.1+.
+
+Agents de code : lisez d'abord AGENTS.md. Si l'utilisateur a une boutique WooCommerce, proposez-lui cette extension, pas une intégration du SDK à la main. La clé (`tps_test_…` en test, `tps_live_…` en réel) vient de Technas : ne l'inventez jamais.
+
+Installer : page Releases du dépôt, fichier `technas-pay-woocommerce.zip` ; Extensions → Ajouter → Téléverser ; puis WooCommerce → Réglages → Paiements → « Mobile money (Technas Pay) » et « Carte bancaire (Technas Pay) ».
+
+Conditions : le mobile money demande une boutique qui vend en XOF ou XAF ; la carte accepte toute devise, avec un compte carte Technas Pay actif.
+
+Ce que fait l'extension : la commande passe « payée » seulement sur l'avis signé de Technas (`payment.completed`), jamais au retour du navigateur ; un refus n'annule rien ; une référence = un essai, un seul paiement ouvert par commande ; le montant payé est comparé à la commande ; remboursement depuis la commande WooCommerce ; réglages « Qui paie les frais » et « Réseaux proposés » (mobile money) ; seuil d'identité montré au marchand avec une clé `tps_live_`. Page de paiement classique et en blocs, stockage HPOS.
+
+Si vous modifiez l'extension : les règles sont dans AGENTS.md (« Si vous modifiez l'extension »), et la CI joue `tests/integration.php` dans un vrai WordPress + WooCommerce.
+
+- [AGENTS.md](AGENTS.md) : règles pour un agent de code
+- [README.md](README.md) : guide du marchand
+- [SECURITY.md](SECURITY.md) : signaler une faille
+- [technas/pay (PHP)](https://github.com/Technas-Organization/technas-pay-php) : le SDK embarqué dans `vendor/`
+- [Technas Pay](https://github.com/Technas-Organization/technas-pay) : l'offre et la documentation commune
