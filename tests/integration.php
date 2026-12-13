@@ -613,4 +613,5 @@ $bad = tp_order();
 file_put_contents("$out_dir/order-http-bad.txt", (string) $bad->get_id());
 file_put_contents("$out_dir/webhook-bad-body.json", $bb);
 
+WP_CLI::log(sprintf('mémoire au plus haut : %d Mo (limite %s)', (int) ceil(memory_get_peak_usage(true) / 1048576), ini_get('memory_limit')));
 WP_CLI::success('Intégration interne : OK');

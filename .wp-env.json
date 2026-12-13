@@ -6,6 +6,7 @@
     "."
   ],
   "config": {
+    "WP_MEMORY_LIMIT": "512M",
     "WP_DEBUG": true,
     "WP_DEBUG_DISPLAY": false
   }

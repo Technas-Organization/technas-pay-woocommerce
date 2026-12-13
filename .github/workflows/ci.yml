@@ -60,12 +60,15 @@ jobs:
           node-version: "20"
       - name: Démarrer WordPress + WooCommerce
         run: npx --yes @wordpress/env@10 start
-      - name: Versions et extensions actives (pour lire une dérive de WordPress ou de WooCommerce)
+      - name: Extension activée, versions affichées
+        # wp-env range WooCommerce dans « woocommerce.latest-stable » : depuis WordPress 7.2, notre
+        # extension (Requires Plugins: woocommerce) n'est plus activée au démarrage, et le parcours
+        # mourait sur une classe du SDK introuvable. On active ici, et on échoue si ce n'est pas actif.
         run: |
           npx @wordpress/env@10 run cli wp core version
-          npx @wordpress/env@10 run cli ls wp-content/plugins
+          npx @wordpress/env@10 run cli wp plugin activate technas-pay-woocommerce
           npx @wordpress/env@10 run cli wp plugin list
-          npx @wordpress/env@10 run cli wp plugin activate technas-pay-woocommerce || true
+          npx @wordpress/env@10 run cli wp plugin is-active technas-pay-woocommerce
       - name: Parcours complet dans WooCommerce (faux transport vers Technas)
         run: npx @wordpress/env@10 run cli wp eval-file wp-content/plugins/technas-pay-woocommerce/tests/integration.php interne
       - name: Avis signés reçus sur les vraies adresses (route REST et /?wc-api=technas_pay)
